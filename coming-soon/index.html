@@ -74,6 +74,9 @@ button[disabled]{opacity:.6;cursor:default}
 footer{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.06em;color:var(--ink-soft);text-align:center;
   padding:18px max(20px,env(safe-area-inset-right,0px)) 22px max(20px,env(safe-area-inset-left,0px));
   background:var(--zig) repeat-x left top}
+footer a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--teal);text-underline-offset:3px}
+footer a:hover{color:var(--teal)}
+footer a:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:2px}
 
 @media (max-width:460px){
   form{flex-direction:column;border-radius:20px;padding:8px}
@@ -111,7 +114,7 @@ footer{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.06em;color:var
     </div>
   </div>
 </main>
-<footer>© <span id="yr">2026</span> Second Current · Made in the UK</footer>
+<footer>© <span id="yr">2026</span> Second Current · Made in the UK · Site by <a href="https://agentrify.co.uk" target="_blank" rel="noopener">Agentrify</a></footer>
 
 <script>
 document.getElementById("yr").textContent = new Date().getFullYear();
