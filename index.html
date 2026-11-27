@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Second Current turns retired drysuits into rucksacks, dry bags and laptop sleeves.">
+<link rel="icon" href="assets/mark.jpg">
+<title>Second Current</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: logo-led — the logo's own cream ground opens the page; patchwork panels and zigzag seams (from the logo's stitching) recur below */
+:root{
+  --bg:#f4f1e6;
+  --surface:#fdf9ee;
+  --ink:#064355;
+  --ink-soft:#466670;
+  --deep:#064355;
+  --blue:#155a86;
+  --teal:#1a9496;
+  --sun:#f2c12e;
+  --line:#d8d6c8;
+  --stitch:#7fb5b2;
+  --on-deep:#eef6f4;
+  --logo-bg:#fdf9ee;
+  --logo-ink:#064355;
+  --hero-bg:#064355;
+  --hero-ink:#eef6f4;
+  --zig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 6 L3 2 L6 6 L9 2 L12 6' fill='none' stroke='%231a9496' stroke-width='1.3'/%3E%3C/svg%3E");
+  --suit-a:#1c2a3a; --suit-b:#b8322a; --suit-c:#f2c230; --suit-d:#2b6e5a; --suit-trim:#0b1218;
+  --f-display:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --maxw:1160px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#081b22; --surface:#0f2a32; --ink:#e3efec; --ink-soft:#9db8b6; --deep:#064355; --blue:#2f7fb0; --teal:#3bc0c3;
+    --sun:#f5cc4a; --line:#1f3f46; --stitch:#2f6168; --on-deep:#eef6f4; --hero-bg:#05141a; --hero-ink:#eef6f4;
+    --suit-trim:#020507; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#081b22; --surface:#0f2a32; --ink:#e3efec; --ink-soft:#9db8b6; --deep:#064355; --blue:#2f7fb0; --teal:#3bc0c3;
+  --sun:#f5cc4a; --line:#1f3f46; --stitch:#2f6168; --on-deep:#eef6f4; --hero-bg:#05141a; --hero-ink:#eef6f4;
+  --suit-trim:#020507; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--logo-bg)}
+.zig{height:8px;background:var(--zig) repeat-x left center;opacity:.9}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.08;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:800}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:500}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:4px}
+.btn{display:inline-flex;align-items:center;gap:.5em;font-family:var(--f-body);font-weight:700;font-size:1rem;padding:.85em 1.4em;border-radius:999px;border:2px solid transparent;text-decoration:none;cursor:pointer;transition:transform .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-sun{background:var(--sun);color:#0d3a47}
+.btn-ghost{border-color:currentColor;color:inherit;background:transparent}
+@media (prefers-reduced-motion:reduce){.btn,.btn:hover{transition:none;transform:none}}
+
+/* nav */
+/* nav + hero share the logo's own cream ground in both themes, so the artwork sits on it with no box */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--logo-bg);color:var(--logo-ink)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
+.nav::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:8px;background:var(--zig) repeat-x left center}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-display);font-weight:800;font-size:.95rem;letter-spacing:.02em;line-height:1}
+.brand img{width:52px;height:auto;flex:none;display:block}
+.brand span{display:grid;gap:3px}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-weight:600;font-size:.95rem}
+.nav ul a{text-decoration:none;opacity:.8}
+.nav ul a:hover{opacity:1;color:var(--teal)}
+.nav .btn{padding:.55em 1.1em;font-size:.9rem}
+.nav .btn-sun{background:var(--logo-ink);color:var(--logo-bg)}
+@media (max-width:820px){.nav ul{display:none}}
+@media (max-width:440px){.nav .btn{display:none}}
+
+/* hero */
+.hero{background:var(--logo-bg);color:var(--logo-ink);overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-block:56px 92px}
+.hero-logo{position:relative;justify-self:center;width:min(100%,560px)}
+.hero-logo img{display:block;width:100%;height:auto}
+.hero-logo .tag{position:absolute;right:-4px;top:4%;transform:rotate(6deg)}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.6rem);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p.lede{font-size:1.15rem;max-width:32em;margin-top:20px;color:#3c5f69}
+.hero .eyebrow{color:var(--blue)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .btn-sun{background:var(--sun);color:#064355}
+.hero .btn-ghost{color:var(--logo-ink)}
+.hero-facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px;padding-top:22px;font-family:var(--f-mono);font-size:.8rem;color:#466670;background:var(--zig) repeat-x left top}
+.hero-facts b{display:block;font-family:var(--f-display);font-size:1.45rem;color:var(--logo-ink);font-weight:700;font-variant-numeric:tabular-nums}
+.waves{position:absolute;left:0;right:0;bottom:-1px;height:48px;width:100%;display:block}
+.waves path.w1{fill:var(--teal);opacity:.35}
+.waves path.w2{fill:var(--bg)}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-block:28px 80px;gap:20px}.hero-logo{width:min(100%,420px)}}
+@media (max-width:860px){.hero-logo .tag{display:none}}
+
+/* suit tag (recurring detail) */
+.tag{background:var(--sun);color:#064355;font-family:var(--f-mono);font-size:.74rem;line-height:1.45;padding:12px 14px 12px 26px;border-radius:4px 10px 10px 4px;position:relative;max-width:230px;box-shadow:0 10px 24px -10px rgba(0,0,0,.45)}
+.tag::before{content:"";position:absolute;left:9px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--logo-bg);box-shadow:inset 0 0 0 2px rgba(0,0,0,.15)}
+.tag b{font-weight:500;letter-spacing:.1em}
+
+section{padding-block:88px}
+.sec-head{display:grid;gap:14px;max-width:44rem;margin-bottom:44px}
+.sec-head p{color:var(--ink-soft);font-size:1.08rem}
+
+/* products */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{background:var(--surface);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:14px;position:relative;outline:1.5px dashed var(--stitch);outline-offset:-8px;min-width:0}
+.card .art{aspect-ratio:5/4;max-width:100%;border-radius:12px;display:grid;place-items:center;position:relative;overflow:hidden;
+  background:linear-gradient(118deg,color-mix(in srgb,var(--teal) 22%,var(--surface)) 0 52%,color-mix(in srgb,var(--blue) 18%,var(--surface)) 52% 100%)}
+.card .art::before{content:"";position:absolute;left:-10%;right:-10%;top:50%;height:8px;background:var(--zig) repeat-x;transform:rotate(-28deg);opacity:.55}
+.card .art svg{position:relative}
+.card .art svg{width:70%;height:auto}
+.card .body{display:flex;flex-direction:column;gap:6px;padding:4px 10px 10px}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.price{font-family:var(--f-display);font-weight:700;font-variant-numeric:tabular-nums}
+.spec{font-family:var(--f-mono);font-size:.76rem;color:var(--ink-soft)}
+.card p.desc{font-size:.95rem;color:var(--ink-soft)}
+.donor{margin-top:6px;font-family:var(--f-mono);font-size:.72rem;color:var(--ink);background:var(--zig) repeat-x left top;padding-top:14px}
+.donor span{color:var(--teal)}
+
+/* anatomy */
+.anatomy{background:var(--surface);position:relative}
+.anatomy::before,.anatomy::after{content:"";position:absolute;left:0;right:0;height:8px;background:var(--zig) repeat-x}
+.anatomy::before{top:10px}.anatomy::after{bottom:10px}
+.anat-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.anat-svg{width:100%;max-width:420px;justify-self:center}
+.parts{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.parts li{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.parts .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-mono);font-size:.8rem;font-weight:500;background:var(--sun);color:#0d3a47}
+.parts h3{margin-bottom:2px}
+.parts p{color:var(--ink-soft);font-size:.96rem}
+@media (max-width:820px){.anat-grid{grid-template-columns:1fr;gap:32px}}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{background:var(--zig) repeat-x left top;padding-top:20px;display:grid;gap:8px;align-content:start;min-width:0}
+.steps li::before{counter-increment:s;content:"Step " counter(s);font-family:var(--f-mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.steps p{font-size:.94rem;color:var(--ink-soft)}
+@media (max-width:960px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* trace */
+.trace{background:linear-gradient(118deg,var(--deep) 0 58%,color-mix(in srgb,var(--deep) 82%,var(--blue)) 58% 100%);color:var(--on-deep);border-radius:26px;padding:clamp(24px,5vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.trace .eyebrow{color:var(--sun)}
+.trace p{color:#c6dcd9}
+.trace form{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.trace input{flex:1 1 160px;min-width:0;font-family:var(--f-mono);font-size:1rem;padding:.8em 1em;border-radius:999px;border:2px solid rgba(255,255,255,.25);background:rgba(0,0,0,.18);color:#fff;text-transform:uppercase;letter-spacing:.08em}
+.trace input::placeholder{color:rgba(255,255,255,.45)}
+.trace .hint{font-family:var(--f-mono);font-size:.76rem;margin-top:12px;color:#9cc3c0}
+.trace .hint button{font:inherit;color:var(--sun);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.log{background:#f7f4ea;color:#1d2b30;border-radius:10px;padding:22px 24px;font-family:var(--f-mono);font-size:.84rem;box-shadow:0 20px 40px -20px rgba(0,0,0,.5);transform:rotate(1.2deg);min-width:0}
+.log h4{margin:0 0 12px;font-family:var(--f-display);font-size:1.05rem;letter-spacing:.02em}
+.log dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}
+.log dt{color:#6b7c80;text-transform:uppercase;font-size:.7rem;letter-spacing:.1em;padding-top:2px}
+.log dd{margin:0;overflow-wrap:anywhere}
+.log .miss{color:#8a3a2a}
+@media (max-width:820px){.trace{grid-template-columns:1fr}.log{transform:none}}
+
+/* donate */
+.donate{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.accept{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.accept li{display:flex;gap:12px;align-items:baseline}
+.accept li::before{content:"";flex:none;width:10px;height:10px;border-radius:2px;background:var(--teal);transform:translateY(-1px)}
+.accept li.no::before{background:transparent;border:2px solid var(--ink-soft)}
+.form{background:var(--surface);border-radius:18px;padding:26px;display:grid;gap:16px;outline:1.5px dashed var(--stitch);outline-offset:-8px}
+.form label{display:grid;gap:6px;font-weight:600;font-size:.92rem}
+.form input,.form select{font:inherit;font-weight:400;padding:.7em .9em;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips label{display:inline-block;font-weight:500;font-size:.86rem;padding:.4em .9em;border-radius:999px;border:1.5px solid var(--line);cursor:pointer}
+.chips input:checked+label{background:var(--teal);border-color:var(--teal);color:#fff}
+.chips input:focus-visible+label{outline:3px solid var(--sun);outline-offset:2px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+legend{font-weight:600;font-size:.92rem;padding:0;margin-bottom:8px}
+.form .btn{justify-self:start;background:var(--deep);color:var(--on-deep)}
+.sent{font-family:var(--f-mono);font-size:.85rem;color:var(--teal)}
+@media (max-width:820px){.donate{grid-template-columns:1fr;gap:32px}}
+
+footer{background:var(--hero-bg);color:#9cc3c0;font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;padding-block:40px}
+footer .brand{color:var(--hero-ink)}
+footer .brand img{background:var(--logo-bg);border-radius:12px;padding:5px;width:58px}
+.mock{font-family:var(--f-mono);font-size:.72rem;opacity:.7}
+</style>
+<style>html{scroll-behavior:smooth}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/mark.jpg" alt=""><span>SECOND<br>CURRENT</span></a>
+    <ul>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#how">How it's made</a></li>
+      <li><a href="#trace">Trace your bag</a></li>
+      <li><a href="#donate">Send a suit</a></li>
+    </ul>
+    <a class="btn btn-sun" href="#donate">Donate a drysuit</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-logo">
+      <img src="assets/logo-trim.jpg" alt="Second Current logo: a patchwork recycling symbol stitched from drysuit fabric, wrapped around a yellow bag on a wave, above the words Second Current" width="1200" height="900">
+      <div class="tag" aria-hidden="true"><b>SUIT LOG · SC-0417</b><br>Trilaminate shell<br>Latex seals, 11 yrs service<br>Retired: Plymouth</div>
+    </div>
+    <div>
+      <p class="eyebrow">Upcycled drysuit kit · Made in the UK</p>
+      <h1 style="margin-top:14px">Your old drysuit still keeps the <em>water out.</em></h1>
+      <p class="lede">We take drysuits that have leaked their last dive and cut them into rucksacks, dry bags and laptop sleeves. The fabric is still fully waterproof. The seals and zips come along too.</p>
+      <div class="ctas">
+        <a class="btn btn-sun" href="#shop">Shop the bags</a>
+        <a class="btn btn-ghost" href="#donate">Send us your suit</a>
+      </div>
+      <div class="hero-facts">
+        <div><b>2&nbsp;m²</b>usable fabric per suit</div>
+        <div><b>0</b>new waterproof fabric bought</div>
+        <div><b>1 of 1</b>every bag is unique</div>
+      </div>
+    </div>
+  </div>
+  <svg class="waves" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path class="w1" d="M0 22c120-20 240-20 360 0s240 20 360 0 240-20 360 0 240 20 360 0V48H0z"/><path class="w2" d="M0 32c120-20 240-20 360 0s240 20 360 0 240-20 360 0 240 20 360 0V48H0z"/></svg>
+</header>
+
+<main>
+  <section id="shop">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">The range</p>
+        <h2>Cut from one suit, built for the next swim, commute or crossing.</h2>
+        <p>Colour depends on the donor suit, so each piece ships with a tag showing where its fabric came from.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="art">
+            <svg viewBox="0 0 120 120" role="img" aria-label="Roll-top rucksack illustration">
+              <rect x="28" y="22" width="64" height="14" rx="5" fill="var(--suit-trim)"/>
+              <path d="M26 36h68v58a14 14 0 0 1-14 14H40a14 14 0 0 1-14-14z" fill="var(--suit-a)"/>
+              <path d="M26 74h68v20a14 14 0 0 1-14 14H40a14 14 0 0 1-14-14z" fill="var(--suit-b)"/>
+              <rect x="55" y="14" width="10" height="56" rx="2" fill="var(--suit-trim)"/>
+              <rect x="52" y="56" width="16" height="10" rx="2" fill="var(--suit-c)"/>
+              <path d="M34 46h52" stroke="var(--suit-c)" stroke-width="2" stroke-dasharray="3 3"/>
+            </svg>
+          </div>
+          <div class="body">
+            <div class="row"><h3>Roll-Top Rucksack</h3><span class="price">£145</span></div>
+            <span class="spec">25 L · welded base · padded straps</span>
+            <p class="desc">Main body from the suit's torso panels. Shoulder straps cut from the braces.</p>
+            <p class="donor">Donor: <span>navy/red trilaminate, ex-dive school</span></p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="art">
+            <svg viewBox="0 0 120 120" role="img" aria-label="Dry bag illustration">
+              <rect x="38" y="14" width="44" height="12" rx="4" fill="var(--suit-trim)"/>
+              <rect x="56" y="8" width="8" height="10" rx="2" fill="var(--suit-c)"/>
+              <path d="M36 26h48l4 70a12 12 0 0 1-12 12H44a12 12 0 0 1-12-12z" fill="var(--suit-c)"/>
+              <path d="M34 60h52" stroke="var(--suit-trim)" stroke-width="3"/>
+              <path d="M40 34h40" stroke="var(--suit-trim)" stroke-width="2" stroke-dasharray="3 3" opacity=".5"/>
+            </svg>
+          </div>
+          <div class="body">
+            <div class="row"><h3>Dry Bag</h3><span class="price">£45</span></div>
+            <span class="spec">10 L · 3-roll closure · side clip</span>
+            <p class="desc">Made from leg panels. Fold the top three times and it floats.</p>
+            <p class="donor">Donor: <span>yellow shell, ex-sea kayak guide</span></p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="art">
+            <svg viewBox="0 0 120 120" role="img" aria-label="Laptop sleeve illustration">
+              <rect x="16" y="30" width="88" height="62" rx="8" fill="var(--suit-d)"/>
+              <path d="M22 40h76" stroke="var(--suit-trim)" stroke-width="5" stroke-linecap="round"/>
+              <path d="M22 40h76" stroke="var(--suit-c)" stroke-width="1.5" stroke-dasharray="2 2"/>
+              <rect x="88" y="35" width="10" height="10" rx="2" fill="var(--suit-trim)"/>
+              <rect x="24" y="74" width="26" height="10" rx="2" fill="var(--suit-trim)" opacity=".6"/>
+            </svg>
+          </div>
+          <div class="body">
+            <div class="row"><h3>Laptop Sleeve</h3><span class="price">£55</span></div>
+            <span class="spec">13″ / 15″ · reused dry zip · fleece lined</span>
+            <p class="desc">Closed with a section of the suit's original waterproof zip.</p>
+            <p class="donor">Donor: <span>green/black trilam, ex-lifeguard club</span></p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="art">
+            <svg viewBox="0 0 120 120" role="img" aria-label="Neck seal pouch illustration">
+              <path d="M24 50h72v34a14 14 0 0 1-14 14H38a14 14 0 0 1-14-14z" fill="var(--suit-a)"/>
+              <path d="M24 50c0-10 8-16 16-16h40c8 0 16 6 16 16" fill="var(--suit-trim)"/>
+              <ellipse cx="60" cy="72" rx="16" ry="10" fill="none" stroke="var(--suit-c)" stroke-width="3"/>
+              <rect x="84" y="40" width="12" height="7" rx="2" fill="var(--suit-c)"/>
+            </svg>
+          </div>
+          <div class="body">
+            <div class="row"><h3>Wash &amp; Kit Pouch</h3><span class="price">£30</span></div>
+            <span class="spec">3 L · neck-seal gusset · hang loop</span>
+            <p class="desc">Offcuts and the neoprene seal warmer, kept out of landfill.</p>
+            <p class="donor">Donor: <span>navy trilaminate, ex-commercial diver</span></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="anatomy" id="how">
+    <div class="wrap anat-grid">
+      <svg class="anat-svg" viewBox="0 0 300 340" role="img" aria-label="Drysuit diagram marking which parts become which products">
+        <path d="M110 30h80l18 20 50 40-18 26-40-28v120l8 110h-58l-10-90-10 90H72l8-110V88L40 116 22 90l50-40z" fill="var(--suit-a)"/>
+        <path d="M80 120h140v30H80z" fill="var(--suit-b)" opacity=".85"/>
+        <rect x="130" y="18" width="40" height="14" rx="6" fill="var(--suit-trim)"/>
+        <path d="M92 70l116 70" stroke="var(--suit-c)" stroke-width="5" stroke-linecap="round"/>
+        <rect x="90" y="88" width="120" height="80" fill="none" stroke="var(--sun)" stroke-width="2" stroke-dasharray="6 5"/>
+        <rect x="86" y="230" width="44" height="90" fill="none" stroke="var(--sun)" stroke-width="2" stroke-dasharray="6 5"/>
+        <rect x="170" y="230" width="44" height="90" fill="none" stroke="var(--sun)" stroke-width="2" stroke-dasharray="6 5"/>
+        <g font-family="IBM Plex Mono, monospace" font-size="13" font-weight="500" text-anchor="middle">
+          <circle cx="150" cy="25" r="13" fill="var(--sun)"/><text x="150" y="30" fill="#0d3a47">1</text>
+          <circle cx="210" cy="98" r="13" fill="var(--sun)"/><text x="210" y="103" fill="#0d3a47">2</text>
+          <circle cx="150" cy="160" r="13" fill="var(--sun)"/><text x="150" y="165" fill="#0d3a47">3</text>
+          <circle cx="108" cy="275" r="13" fill="var(--sun)"/><text x="108" y="280" fill="#0d3a47">4</text>
+        </g>
+      </svg>
+      <div>
+        <p class="eyebrow">Anatomy of a donor suit</p>
+        <h2 style="margin:14px 0 30px">Nothing on the suit is wasted.</h2>
+        <ol class="parts">
+          <li><span class="dot">1</span><div><h3>Neck and wrist seals</h3><p>Latex goes to specialist recycling. Neoprene seals become pouch gussets and grab handles.</p></div></li>
+          <li><span class="dot">2</span><div><h3>Waterproof zip</h3><p>Cut into lengths for laptop sleeves and rucksack pockets. Every section is leak-tested first.</p></div></li>
+          <li><span class="dot">3</span><div><h3>Torso panels</h3><p>The biggest, cleanest panels. Enough for one 25 L rucksack body.</p></div></li>
+          <li><span class="dot">4</span><div><h3>Legs</h3><p>Two tubes of fabric, ideal for dry bags. Knee pads become reinforced bases.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">From suit to bag</p>
+        <h2>Five steps in the workshop.</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>Collect</h3><p>Suits arrive by post or from dive centres, clubs and lifeboat stations.</p></li>
+        <li><h3>Strip</h3><p>Seals, zips, valves and boots come off. Each part is sorted for reuse.</p></li>
+        <li><h3>Wash</h3><p>A cold soak and rinse removes salt and chlorine. Then a long air dry.</p></li>
+        <li><h3>Cut and stitch</h3><p>Panels are laid out around wear marks. Seams are stitched, then taped.</p></li>
+        <li><h3>Dunk test</h3><p>Every bag is sealed with tissue inside and held under water for 30 minutes.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="trace" style="padding-top:0">
+    <div class="wrap">
+      <div class="trace">
+        <div>
+          <p class="eyebrow">Trace your bag</p>
+          <h2 style="margin-top:14px">Every bag has a suit log.</h2>
+          <p style="margin-top:14px">Type the code from your yellow tag to see which suit your bag came from and how long it was in the water.</p>
+          <form id="trace-form">
+            <label for="code" class="sr" style="position:absolute;left:-9999px">Tag code</label>
+            <input id="code" name="code" placeholder="SC-0417" autocomplete="off" maxlength="8">
+            <button class="btn btn-sun" type="submit">Look up</button>
+          </form>
+          <p class="hint">Example codes: <button type="button" data-code="SC-0417">SC-0417</button> · <button type="button" data-code="SC-0233">SC-0233</button> · <button type="button" data-code="SC-0582">SC-0582</button></p>
+        </div>
+        <div class="log" id="log" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="donate" style="padding-top:0">
+    <div class="wrap donate">
+      <div>
+        <p class="eyebrow">Send a suit</p>
+        <h2 style="margin-top:14px">Leaking, torn or just retired? We'll take it.</h2>
+        <p style="margin-top:16px;color:var(--ink-soft)">Fill in the form and we'll email a free returns label. Every suit we accept earns you 15% off your first bag.</p>
+        <ul class="accept">
+          <li>Shell drysuits: trilaminate, breathable, coated nylon</li>
+          <li>Perished seals, broken zips, small tears</li>
+          <li>Suits with boots or socks still attached</li>
+          <li class="no">Not neoprene wetsuits (we're working on it)</li>
+        </ul>
+      </div>
+      <form class="form" id="donate-form">
+        <label for="d-name">Your name<input id="d-name" name="name" placeholder="Sam Rowe" required></label>
+        <label for="d-email">Email for the returns label<input id="d-email" name="email" type="email" placeholder="sam@example.com" required></label>
+        <label for="d-type">Suit type
+          <select id="d-type" name="type">
+            <option>Trilaminate</option><option>Breathable (paddling / sailing)</option><option>Coated nylon</option><option>Not sure</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>What's wrong with it?</legend>
+          <div class="chips">
+            <input type="checkbox" id="c1" checked><label for="c1">Leaking seals</label>
+            <input type="checkbox" id="c2"><label for="c2">Broken zip</label>
+            <input type="checkbox" id="c3"><label for="c3">Torn fabric</label>
+            <input type="checkbox" id="c4"><label for="c4">Doesn't fit</label>
+            <input type="checkbox" id="c5"><label for="c5">Nothing, just retired</label>
+          </div>
+        </fieldset>
+        <button class="btn" type="submit">Request a returns label</button>
+        <p class="sent" id="sent" hidden>Mockup only: in the live site this would email a returns label.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div style="display:grid;gap:8px">
+      <a class="brand" href="#top"><img src="assets/mark.jpg" alt=""><span>SECOND<br>CURRENT</span></a>
+      <span>Drysuits, given a second life on land.</span>
+    </div>
+    <div style="display:grid;gap:4px;text-align:right">
+      <span>Shop · Wholesale · Dive centre partnerships</span>
+      <span class="mock">Website mockup · prices, codes and donor details are placeholders</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const logs = {
+    "SC-0417": {suit:"Trilaminate shell, navy/red", from:"Dive school, Plymouth", service:"11 years", dives:"approx. 900", retired:"Neck seal perished", became:"Roll-Top Rucksack 25 L + Dry Bag 10 L"},
+    "SC-0233": {suit:"Breathable shell, yellow", from:"Sea kayak guide, Anglesey", service:"6 years", dives:"n/a (paddling)", retired:"Zip failed at the shoulder", became:"Dry Bag 10 L ×2"},
+    "SC-0582": {suit:"Trilaminate, green/black", from:"Lifeguard club, Newquay", service:"8 years", dives:"approx. 400", retired:"Torn at the knee", became:"Laptop Sleeve 15″ + Wash & Kit Pouch"}
+  };
+  const log = document.getElementById("log");
+  const input = document.getElementById("code");
+  function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+  function show(code){
+    code = code.trim().toUpperCase();
+    if(/^\d+$/.test(code)) code = "SC-" + code.padStart(4,"0");
+    const d = logs[code];
+    if(!d){
+      log.innerHTML = `<h4>${esc(code||"—")}</h4><p class="miss">No suit log found for that code. Check the yellow tag inside the main pocket. Codes look like SC-0417.</p>`;
+      return;
+    }
+    log.innerHTML = `<h4>Suit log · ${code}</h4><dl>
+      <dt>Suit</dt><dd>${d.suit}</dd>
+      <dt>Worn by</dt><dd>${d.from}</dd>
+      <dt>In service</dt><dd>${d.service}</dd>
+      <dt>Dives</dt><dd>${d.dives}</dd>
+      <dt>Retired</dt><dd>${d.retired}</dd>
+      <dt>Became</dt><dd>${d.became}</dd></dl>`;
+  }
+  document.getElementById("trace-form").addEventListener("submit", e => { e.preventDefault(); show(input.value); });
+  document.querySelectorAll("[data-code]").forEach(b => b.addEventListener("click", () => { input.value = b.dataset.code; show(b.dataset.code); }));
+  show("SC-0417");
+  document.getElementById("donate-form").addEventListener("submit", e => { e.preventDefault(); document.getElementById("sent").hidden = false; });
+})();
+</script>
+
+</body>
+</html>
