@@ -1,10 +1,6 @@
-# Netlify serves the holding page. The full mockup at the repo root stays on GitHub Pages.
-# When the real site is ready, change publish to "." (or wherever it lives).
+# The Netlify holding page has been taken offline and its folder removed.
+# This still points Netlify at that missing folder on purpose: if a Netlify site is
+# still linked to this repo, its builds fail instead of publishing the mockup.
+# Delete this file once the Netlify site itself has been deleted.
 [build]
   publish = "coming-soon"
-
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"
